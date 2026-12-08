@@ -1,0 +1,17 @@
+{
+  "short_name": "Quiz Master",
+  "name": "Quiz Master",
+  "icons": [
+    {
+      "src": "favicon_512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#6c63ff",
+  "background_color": "#101827",
+  "id": "quiz-master",
+  "description": "An interactive quiz game to test your knowledge and have fun."
+}
