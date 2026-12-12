@@ -314,4 +314,4 @@ document.getElementById("homeCount").textContent=originalQuestions.length+" QUES
 
 else:
     st.info("Apna subject, topic aur settings select karke **Generate AI Quiz** par click karein.")
-    st.caption("MCQs mode mein timed game, score, sounds aur explanations milengi. Subjective mode mein AI written answers check kare
+    st.caption("MCQs mode mein timed game, score, sounds aur explanations milengi. Subjective mode mein AI written answers check karegi.")
