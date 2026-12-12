@@ -246,7 +246,7 @@ elif st.session_state.mode == "MCQs (Objective)" and st.session_state.generated_
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 * { box-sizing:border-box; }
-body { margin:0;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#e0d8ff,#fadcf0);color:#413964; }
+body { margin:0;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#e0d8ff,#fadcf0);color:#241b3d; }
 #game { width:100%;max-width:1000px;min-height:700px;margin:auto;padding:22px;position:relative;overflow:hidden;background:linear-gradient(145deg,#e0d8ff,#fadcf0); }
 .decor { position:absolute;border-radius:50%;background:rgba(255,255,255,.55);pointer-events:none; }
 .d1 { width:125px;height:125px;top:25px;left:-45px; }.d2 { width:180px;height:180px;bottom:-80px;right:-55px;background:#ffe8f5; }.d3 { width:70px;height:70px;top:35px;right:35px;background:#d7cdff; }
@@ -254,23 +254,30 @@ body { margin:0;font-family:"Segoe UI",Arial,sans-serif;background:linear-gradie
 .card { background:white;border-radius:30px;box-shadow:0 12px 35px rgba(91,73,160,.13);border:1px solid rgba(255,255,255,.9); }
 .home-card { max-width:620px;min-height:535px;margin:35px auto 0;padding:55px 30px;text-align:center;background:#faf7ff; }
 h1 { font-size:clamp(35px,6vw,54px);color:#5b49a0;margin:35px 0 12px;font-weight:900; }
-.subtitle { color:#877da0;font-size:20px; }.stars { font-size:42px;margin:35px 0;color:#ffb6d6; }
+.subtitle { color:#514568;font-size:20px;font-weight:650; }.stars { font-size:42px;margin:35px 0;color:#ffb6d6; }
 .btn { border:0;border-radius:17px;padding:17px 30px;background:#8b6feb;color:white;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #b7a7e1;transition:.15s; }
-.btn:hover { filter:brightness(1.08);transform:translateY(-2px); }.play { width:min(300px,90%); }.small { font-size:15px;color:#877da0;margin-top:32px; }
-.topline { display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:800;color:#5b49a0;padding:8px 4px; }
+.btn:hover { filter:brightness(1.08);transform:translateY(-2px); }.play { width:min(300px,90%); }.small { font-size:15px;color:#514568;font-weight:650;margin-top:32px; }
+.topline { display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-weight:900;color:#39286f;padding:8px 4px;text-shadow:0 1px 0 rgba(255,255,255,.8); }
 .sound { border:1px solid #d9d0f4;border-radius:12px;background:white;color:#5b49a0;padding:9px 13px;cursor:pointer;font-weight:700; }
 .progress { height:12px;background:#e1dbf5;border-radius:20px;overflow:hidden;margin:15px 0 28px; }#progressFill { height:100%;width:10%;background:#8b6feb;border-radius:20px;transition:width .3s; }
 .question-area { display:flex;align-items:center;justify-content:space-between;gap:20px;margin:10px 0 25px; }
-.question-card { flex:1;min-height:125px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font-size:clamp(21px,3vw,30px);font-weight:800;line-height:1.35; }
+.question-card { flex:1;min-height:125px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;font-size:clamp(21px,3vw,30px);font-weight:900;line-height:1.35;color:#211638;background:#ffffff;border:2px solid #c9b9f0;text-shadow:none; }
 .timer { flex:0 0 105px;height:105px;border-radius:50%;background:#e1dbf5;display:grid;place-items:center;position:relative; }
 .timer svg { position:absolute;width:105px;height:105px;transform:rotate(-90deg); }.timer circle { fill:none;stroke:#5591f5;stroke-width:8;stroke-linecap:round;stroke-dasharray:276.46;stroke-dashoffset:0;transition:stroke-dashoffset .15s linear; }
 #seconds { font-size:35px;font-weight:900;color:#5b49a0;z-index:1; }
-.options { display:grid;grid-template-columns:1fr 1fr;gap:18px; }.option { min-height:75px;padding:15px;border-radius:18px;border:2px solid #dcd3f7;background:#f2efff;color:#413964;font-size:19px;font-weight:750;cursor:pointer;box-shadow:0 5px 0 #d7cfee; }
-.option:hover:not(:disabled) { background:#e8e1ff;transform:translateY(-2px); }.option:disabled { cursor:default;opacity:1; }
+.options { display:grid;grid-template-columns:1fr 1fr;gap:18px; }.option { min-height:75px;padding:15px;border-radius:18px;border:2px solid #b9a9e8;background:#ffffff;color:#211638;font-size:19px;font-weight:850;cursor:pointer;box-shadow:0 5px 0 #cfc2ed;text-shadow:none; }
+.option:hover:not(:disabled) { background:#eee8ff;border-color:#8b6feb;transform:translateY(-2px); }
+.option:focus-visible, .btn:focus-visible, .sound:focus-visible {
+  outline:3px solid #24134f;outline-offset:3px;
+}
+.question-card, .option, .subtitle, .small, .explanation, .topline {
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}.option:disabled { cursor:default;opacity:1; }
 .option.correct { background:#5591f5;border-color:#5591f5;color:white;box-shadow:0 5px 0 #3972d0; }.option.wrong { background:#ef5b73;border-color:#ef5b73;color:white;box-shadow:0 5px 0 #c9435a; }
-.feedback { min-height:38px;text-align:center;font-size:20px;font-weight:800;margin:20px 0 8px; }.explanation { text-align:center;color:#71658f;font-size:16px;min-height:25px; }.next-wrap { text-align:center;margin:18px 0 0; }.next-wrap .btn { min-width:230px; }
+.feedback { min-height:38px;text-align:center;font-size:20px;font-weight:800;margin:20px 0 8px; }.explanation { text-align:center;color:#403454;font-size:16px;font-weight:650;min-height:25px; }.next-wrap { text-align:center;margin:18px 0 0; }.next-wrap .btn { min-width:230px; }
 .result-card { max-width:600px;margin:35px auto 0;padding:45px 25px;text-align:center; }.result-card h2 { color:#5b49a0;font-size:clamp(30px,5vw,45px); }
-.score { font-size:65px;color:#8b6feb;font-weight:900;margin:10px; }.result-stars { color:#ffcd5f;font-size:36px;margin:15px; }.result-message { font-size:20px;margin:20px; }
+.score { font-size:65px;color:#8b6feb;font-weight:900;margin:10px; }.result-stars { color:#ffcd5f;font-size:36px;margin:15px; }.result-message { font-size:20px;margin:20px;color:#302344;font-weight:700; }
 .result-buttons { display:flex;justify-content:center;gap:15px;flex-wrap:wrap; }.exit { background:#5591f5;box-shadow:0 6px 0 #3972d0; }
 @media(max-width:650px) { #game { padding:13px;min-height:700px; }.home-card { margin:15px auto;padding:35px 15px;min-height:510px; }.question-area { align-items:center; }.question-card { min-height:115px;padding:15px; }.timer { flex-basis:78px;height:78px; }.timer svg { width:78px;height:78px; }#seconds { font-size:28px; }.options { grid-template-columns:1fr;gap:13px; }.option { min-height:60px;font-size:17px; }.topline { font-size:14px; } }
 </style>
@@ -307,4 +314,4 @@ document.getElementById("homeCount").textContent=originalQuestions.length+" QUES
 
 else:
     st.info("Apna subject, topic aur settings select karke **Generate AI Quiz** par click karein.")
-    st.caption("MCQs mode mein timed game, score, sounds aur explanations milengi. Subjective mode mein AI written answers check karega.")
+    st.caption("MCQs mode mein timed game, score, sounds aur explanations milengi. Subjective mode mein AI written answers check kare
